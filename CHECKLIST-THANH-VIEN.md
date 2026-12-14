@@ -10,7 +10,7 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 | P2 | Lê Tuấn Khôi | Chạy lệnh, tạo và cập nhật tệp kết quả |
 | P3 | Nguyễn Trường Giang | Quản lý nhật ký và quỹ lượt xem ảnh |
 | P4 | Phạm Đức Manh | Trưởng QC: nguyên nhân, quyết định và điều kiện xử lý |
-| P5 | Bùi Thị Trường | Điều phối thời gian, báo cáo nhóm và slide |
+| P5 | Bùi Thị Thường | Điều phối thời gian, báo cáo nhóm và slide |
 
 ## Trước buổi lab
 
@@ -26,11 +26,11 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 - [ ] Đọc mẫu [templates/audit_log.csv](templates/audit_log.csv), nắm quy tắc đếm lượt xem.
 - [ ] Thống nhất với cả nhóm: chỉ P3 ghi nhật ký chung; mỗi lượt xem mới phải ghi `track_id`, `reason` và `finding`.
 
-### P4 · Manh
+### P4 · Mạnh
 - [ ] Đọc [templates/qc6.csv](templates/qc6.csv), [templates/decision.md](templates/decision.md) và các mã nguyên nhân `LBL`, `MDL`, `SNS`, `PRC` trong sổ lệnh.
 - [ ] Nắm tiêu chí Release / Hold / Rework và yêu cầu ghi điều kiện cho Hold / Rework.
 
-### P5 · Trường
+### P5 · Thường
 - [ ] Điều phối tạo một fork public đúng mẫu tên, mời thành viên và chia sẻ URL để mọi người clone.
 - [ ] Bổ sung thông tin nhóm, lớp, nhánh thực hiện và repo vào [TEAM.md](TEAM.md); thống nhất máy CVAT phụ trách từng sequence 01–04.
 - [ ] Nhắc cả nhóm đọc [RULES.md](RULES.md), [RUBRIC.md](RUBRIC.md) và chuẩn bị báo cáo cá nhân.
@@ -49,10 +49,10 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 - [ ] Cùng nhóm xem ba nhân chứng và làm quen quy trình xem CVAT. Lượt làm quen frame 0 này không tính vào quỹ.
 - [ ] Nhắc nhóm chỉ xem sequence trên máy đã phụ trách sequence đó.
 
-### P4 · Manh
+### P4 · Mạnh
 - [ ] Xác định nhân chứng nào bất đồng nếu có; cùng P1 giải thích nhận định cho nhóm.
 
-### P5 · Trường
+### P5 · Thường
 - [ ] Ghi track xe đỗ, xe chạy và nhân chứng bất đồng vào mục T1 của `TEAM.md`.
 - [ ] Kiểm tra đủ 5 họ tên, MSSV, bí danh và vai trò; báo mốc phút 15.
 
@@ -71,10 +71,10 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 ### P3 · Giang
 - [ ] Chuẩn bị nhật ký từ mẫu; cùng P1 và P4 lên cách ưu tiên cờ để sử dụng quỹ hợp lý.
 
-### P4 · Manh
+### P4 · Mạnh
 - [ ] Đọc các bảng track health cùng P1; ghi lại những track hoặc camera cần đối chiếu sau khi có cờ.
 
-### P5 · Trường
+### P5 · Thường
 - [ ] Theo dõi mốc phút 40; tạo khung `report/team/group_report.md` và 5 slide theo yêu cầu.
 
 ## T3 · 40–80 phút: Chạy kiểm tra và xác nhận cờ
@@ -93,11 +93,11 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 - [ ] Ghi một dòng vào `ket-qua/audit_log.csv` cho mỗi lượt mở ảnh mới, đủ `track_id`, `reason`, `finding` và reviewer P1–P5.
 - [ ] Theo dõi giới hạn **30 lượt/nhóm, 10 lượt/sequence, 3 lượt/track**; thông báo số lượt còn lại để dành cho sequence 05. Xem lại ảnh đã mở không tốn thêm lượt.
 
-### P4 · Manh
+### P4 · Mạnh
 - [ ] Ghi precision của từng luật dạng đúng/đã xem vào `ket-qua/check_report.md`; nêu cả sequence không có cờ.
 - [ ] So sánh độ lệch trung vị bằng px của xe đỗ và xe chạy để phân biệt calibration với đồng bộ; ghi số liệu và phạm vi lỗi.
 
-### P5 · Trường
+### P5 · Thường
 - [ ] Theo dõi thời gian, nhắc nhóm dừng điều chỉnh trước phút 80 và kiểm đủ tệp T1–T3.
 - [ ] Sau khi checkpoint flags đạt, phối hợp P2 commit, gắn `lock-d27` vào commit kết quả rồi push nhánh và tag theo [SUBMISSION.md](SUBMISSION.md).
 - [ ] Chỉ sau khi khóa và push tag mới nhận sequence 05 từ coach.
@@ -114,10 +114,10 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 ### P3 · Giang
 - [ ] Nếu còn quỹ, điều phối xem cờ sequence 05 và tiếp tục ghi nhật ký theo cùng giới hạn.
 
-### P4 · Manh
+### P4 · Mạnh
 - [ ] Đọc kết quả sequence 05, ghi camera, track, khoảng frame và bằng chứng; phân biệt kết luận đã xác nhận với phần chưa kiểm.
 
-### P5 · Trường
+### P5 · Thường
 - [ ] Ghi kết quả sequence 05 vào báo cáo nhóm và slide; báo mốc phút 95.
 
 ## T5 · 95–135 phút: QC, báo cáo và khóa bài
@@ -134,13 +134,13 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 - [ ] Chốt `audit_log.csv`, đối chiếu tổng lượt và các giới hạn; cung cấp số lượt đã dùng cho P5.
 - [ ] Viết báo cáo cá nhân và 3 câu Exit ticket.
 
-### P4 · Manh
+### P4 · Mạnh
 - [ ] Hoàn thiện `ket-qua/qc6.csv`: mỗi dòng là một camera × sequence, có bằng chứng và nguyên nhân phù hợp.
 - [ ] Hoàn thiện `ket-qua/decision.md`: ghi Release / Hold / Rework ở phạm vi nhỏ nhất có bằng chứng; mọi Hold / Rework có điều kiện xử lý rõ ràng.
 - [ ] Với sequence chưa kiểm xong, ghi `sync_signature=chua_kiem`, chọn Hold và nêu điều kiện kiểm tiếp.
 - [ ] Viết báo cáo cá nhân và 3 câu Exit ticket.
 
-### P5 · Trường
+### P5 · Thường
 - [ ] Hoàn thiện `report/team/group_report.md`; nhắc từng người tạo `report/team/<MSSV>_<HoTen>.md` theo mẫu.
 - [ ] Hoàn thiện 5 slide: ngưỡng; cờ đúng và sai; calibration hay đồng bộ; sequence 05; quyết định và điều kiện. Xuất `ket-qua/present.pdf`.
 - [ ] Cùng P2 chạy `python -m labkit --checkpoint submit`, kiểm tệp, commit và push bản cuối trước phút 135.
@@ -150,8 +150,8 @@ Tài liệu này phân công theo [TEAM.md](TEAM.md). Lệnh chi tiết và đi�
 - [ ] **P1 · Quang:** trình bày ngưỡng và lý do bằng số liệu.
 - [ ] **P2 · Khôi:** trình bày ví dụ cờ đúng, cờ sai và cách chạy kiểm tra.
 - [ ] **P3 · Giang:** giải thích cách chọn lượt xem, số lượt đã dùng và nhật ký.
-- [ ] **P4 · Manh:** trình bày phân biệt calibration / đồng bộ và quyết định QC.
-- [ ] **P5 · Trường:** điều phối trình bày, tóm tắt kết quả sequence 05 và điều kiện bàn giao; kiểm tra fork public mở được.
+- [ ] **P4 · Mạnh:** trình bày phân biệt calibration / đồng bộ và quyết định QC.
+- [ ] **P5 · Thường:** điều phối trình bày, tóm tắt kết quả sequence 05 và điều kiện bàn giao; kiểm tra fork public mở được.
 - [ ] **Cả nhóm:** chuẩn bị chất vấn; mỗi thành viên tự nộp URL fork public chung trên LMS đúng hạn.
 
 ## Nhắc chung
