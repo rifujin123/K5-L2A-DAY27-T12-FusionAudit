@@ -6,7 +6,7 @@ Phép tính lại từ `day27_practice.zip` tái tạo đủ 8 cờ và 41 dòng
 
 Nhật ký ghi nhận 2/30 lượt, đều do P1 xem cam03 của sequence 01 tại frame 7 và 8. P4 đã rà số liệu với 0 lượt mở ảnh. P3 còn chờ P1 xác nhận lịch sử xem kích thước track 3 và frame dùng để so cam05. [Nhật ký nhóm](audit_log.csv)
 
-Gói `day27_holdout_seq05.zip` đã có. Nhóm đang chờ `lock-d27` trên `origin` để P2 chạy sequence 05 đúng một lần bằng ngưỡng tại tag. [Quy định chạy hold-out](../RULES.md)
+Tag `lock-d27` đã có trên `origin` tại commit `024e0fb5c4f481541501e32708ef8000ec02916d`. Ngưỡng hiện tại khớp tệp tại tag. Tại lần rà commit `63e6baf` ngày 15/12/2026, nhóm chưa bàn giao `flags_holdout.csv`. Ba camera sequence 05 tiếp tục Hold, chờ kết quả từ lần chạy duy nhất bằng ngưỡng đã khóa. [Quy định chạy hold-out](../RULES.md)
 
 ## 2. Các lỗi đã xác nhận và phạm vi Rework
 
@@ -19,13 +19,13 @@ Lỗi calibration chỉ gán cho cam03 từ frame 8 theo bằng chứng hiện c
 
 ## 3. Sáu cờ còn chờ xác nhận
 
-Sáu cờ dưới đây đã được tái tạo từ nhãn, detection 2D và LiDAR. Camera gợi ý được chọn bằng cách chiếu cuboid lên khung ảnh. P3 ghi lượt khi thành viên thực sự mở ảnh và P2 cập nhật kết quả sau khi có nhận xét. [Cờ sequence 03](flags_03.csv) · [Cờ sequence 04](flags_04.csv)
+Sáu cờ dưới đây đã được tái tạo từ nhãn, detection 2D và LiDAR. Báo cáo P2 đã có nhận xét về sequence 03 tại cam05 frame 0, cam03 frame 7 và thao tác mở frame 12. P4 đã đối chiếu các thông tin này với dữ liệu số. P3 còn cần xác minh các lượt đã báo, P2 cần chốt kết quả đúng/sai sau khi nhóm làm rõ quan sát. [Đối chiếu nhận xét P2](check_report.md#đối-chiếu-nhận-xét-mới-của-p2-ngày-15122026) · [Báo cáo P2](../report/team/2A202603024_LeTuanKhoi.md)
 
 | Sequence | Đơn vị / khoảng frame | Quyết định | Số liệu đang có | Giả thuyết và điều kiện kiểm tiếp |
 | --- | --- | --- | --- | --- |
-| sequence_03 | cam05, frame 0–9 | Hold | Trung vị chênh lệch xe chạy trừ xe chậm là 9,67 px trên đoạn 0–9, còn 2,42 px trên đoạn 10–19. Riêng frame 0 chênh 13,41 px. Ngưỡng là 6 px. | Nghi đồng bộ SNS/PRC. Mở cam05 frame 0, so track 3 (chậm) với track 10 (chạy) trên cùng ảnh. Kiểm hướng lệch và xe được ghép với detection. Đối chiếu một frame sau frame 9 nếu cần xác nhận điểm kết thúc. |
-| sequence_03 | track 2, frame 6–9 | Hold | Yaw nhảy 180° ở bước 5→6 rồi nhảy lại 180° ở bước 9→10, vượt ngưỡng 120°. | Dùng cam01 frame 7 để đối chiếu hướng cuboid với đầu/đuôi xe. Nếu hướng nhãn sai, sửa track 2 trong đoạn 6–9 theo mã LBL. |
-| sequence_03 | track 4, bước 11→12 | Hold | Tâm box dịch 8,446 m trong 0,1 s, tương ứng 84,46 m/s. Từ ID 4 tới box mang ID 6 ở frame kế chỉ cách 0,099 m và bộ kích thước khớp. | Trên cam03, đối chiếu cùng hai xe ở frame 11 và 12 với cờ track 6. Nếu xác nhận đổi ID, rà chuỗi ID từ frame 12 đến 19 theo mã LBL. |
+| sequence_03 | cam05, frame 0–9 | Hold | Trung vị chênh lệch xe chạy trừ xe chậm là 9,67 px trên đoạn 0–9, còn 2,42 px trên đoạn 10–19. Riêng frame 0 chênh 13,41 px. P2 báo track 1 và 10 tương đối khớp ở frame 0. | Đối chiếu lại nhận xét P2 với detection được ghép. Residual riêng track 1 là 3,86 px và track 10 là 58,33 px tại frame 0, ngưỡng chênh trung vị là 6 px. Ghi hướng lệch thực tế và đối chiếu một frame sau frame 9 nếu cần xác nhận điểm kết thúc. |
+| sequence_03 | track 2, frame 6–9 | Hold | Yaw nhảy 180° ở bước 5→6 rồi nhảy lại 180° ở bước 9→10, vượt ngưỡng 120°. P2 đã báo xem cam03 frame 7. | Làm rõ hướng đầu/đuôi xe so với hướng cuboid trên cam03 frame 7. Cùng cuboid xoay yaw 180° cho biên hộp bao 2D trùng nhau theo phép chiếu tại frame này. Khi xác nhận hướng nhãn sai, sửa track 2 trong đoạn 6–9 theo mã LBL. |
+| sequence_03 | track 4, bước 11→12 | Hold | Tâm box dịch 8,446 m trong 0,1 s, tương ứng 84,46 m/s. Từ ID 4 tới box mang ID 6 ở frame kế chỉ cách 0,099 m và bộ kích thước khớp. Báo cáo P2 ghi có mở frame 12. | P3 xác nhận camera, track và người xem của lượt frame 12. Trên cam03, đối chiếu cùng hai xe ở frame 11 và 12 với cờ track 6. Nếu xác nhận đổi ID, rà chuỗi ID từ frame 12 đến 19 theo mã LBL. |
 | sequence_03 | track 6, bước 11→12 | Hold | Tâm box dịch 8,444 m trong 0,1 s, tương ứng 84,44 m/s. Tới box mang ID 4 ở frame kế chỉ cách 0,061 m. Hai bộ kích thước đổi chéo suốt 8 frame 12–19. | Dùng lại đúng hai ảnh cam03 của track 4 để xác định hai xe có tiếp tục mang đúng ID. Khi xác nhận đổi ID, xử lý cặp 4/6 cùng nhau. |
 | sequence_04 | track 5, frame 0–19 | Hold | Nhãn `Car` dài 9,50 m suốt 20 frame, vượt giới hạn 6 m. Trong box có 357–386 điểm sau lọc. Độ phủ dọc trung vị của số điểm này là 4,77 m. | Xem cam01 frame 9 để xác định lớp xe và xem hai đầu box có khớp thân xe. Chọn sửa chiều dài hoặc lớp theo vật thể thực tế (LBL). |
 | sequence_04 | track 90, frame 4–11 | Hold | Cả 8 frame đều có 0 điểm hỗ trợ sau lọc mặt đường. Trước lọc, mỗi frame có 32–40 điểm trong box. | Xem cam01 frame 7 để xác định có vật thể, che khuất hoặc vùng thiếu dữ liệu. Nếu xác nhận box ma, xử lý riêng track 90 theo mã LBL/MDL. |
@@ -38,9 +38,9 @@ Sáu cờ dưới đây đã được tái tạo từ nhãn, detection 2D và Li
 | --- | --- | --- |
 | sequence_01 | cam01, cam05 | 0 cờ riêng cho hai camera. Bảng số liệu frame 8 có xe chậm/chạy lần lượt 2,84/2,67 px ở cam01 và 3,23/2,86 px ở cam05; đây là số script, không thay thế kiểm ảnh. Cần xác nhận mẫu ảnh của từng camera và xử lý track 3 theo mục 2 trước khi xét bàn giao phạm vi liên quan. |
 | sequence_02 | cam01, cam03, cam05 | 0 cờ trong 20 frame. Tính lại được trung vị camera cao nhất 4,13 px và chênh hai nhóm cao nhất 4,48 px. Nhật ký có 0 lượt ở sequence này. Ưu tiên cam03 hoặc cam05 frame 1, ghi kết quả cho phạm vi đã xem trước khi xét Release. |
-| sequence_03 | cam01, cam03, cam05 | Đã tái tạo 4 cờ. Chờ xác nhận ảnh cho cam05 và các track 2/4/6 tại các vị trí ở mục 3. |
+| sequence_03 | cam01, cam03, cam05 | Đã tái tạo 4 cờ và đối chiếu nhận xét P2. Chờ xác nhận nhật ký, hướng lệch, hướng xe và nhận dạng track 2/4/6 tại các vị trí ở mục 3. |
 | sequence_04 | cam01, cam03, cam05 | Đã tái tạo 2 cờ track. Cam01 chiếu được cả track 5 ở frame 9 và track 90 ở frame 7. Kiểm hai cờ ở mục 3 và đối chiếu phần hình chiếu của camera cần bàn giao. |
-| sequence_05 | cam01, cam03, cam05 | Gói zip đã có, 0 lần chạy được ghi nhận. Sau khi P2/P5 khóa và đẩy tag `lock-d27`, P2 chạy đúng 1 lần cho cả sequence. P4 dùng chung `flags_holdout.csv` để cập nhật cả 3 camera. |
+| sequence_05 | cam01, cam03, cam05 | Tag `lock-d27` đã khóa ngưỡng tại `024e0fb`. Chờ `flags_holdout.csv` từ lần chạy duy nhất do P2 phụ trách. P4 dùng chung tệp kết quả để cập nhật cả 3 camera. |
 
 ## 5. Quy ước đếm cờ trong QC 6
 
@@ -52,7 +52,7 @@ Sáu cờ dưới đây đã được tái tạo từ nhãn, detection 2D và Li
 
 ## 6. Rà ngưỡng và giới hạn
 
-P4 đồng thuận về mặt số liệu với đề xuất giữ bộ ngưỡng hiện tại, chưa coi là đã có trao đổi trực tiếp hoặc đã khóa tag. Đếm lại bốn CSV cho 41 track: 25 track chậm, 16 track chạy theo mốc 1 m/s; 38 track có `size_cv=0`. Mốc `size_cv=0.05` của luật tương ứng thay đổi kích thước trên 10% so với ba frame đầu, không phải so trực tiếp CV với 0,05 để tạo cờ. Track 3 có CV 0,1111 và cờ thay đổi 25%, phù hợp trường hợp cần sửa.
+P4 đồng thuận về mặt số liệu với bộ ngưỡng đã khóa tại `lock-d27`. Đếm lại bốn CSV cho 41 track, gồm 25 track chậm và 16 track chạy theo mốc 1 m/s. Có 38 track với `size_cv=0`. Mốc `size_cv=0.05` của luật tương ứng thay đổi kích thước trên 10% so với ba frame đầu. Track 3 có CV 0,1111 và cờ thay đổi 25%, phù hợp trường hợp cần sửa.
 
 Giữ đề xuất `moving_px=6` sau khi tái tính sequence 02. Chênh cao nhất là 4,48 px. Ở mức thử 4 px, chỉ cam03 và cam05 vượt tại frame 1, mỗi camera 1 frame so với điều kiện 3 frame liên tiếp. [Kết quả theo camera](p4_camera_metrics.csv)
 
@@ -62,7 +62,7 @@ Rủi ro còn lại: luật cần 3 frame có thể bỏ sót lệch 1–2 frame
 
 - P1 xác nhận hai chi tiết lịch sử mở ảnh còn thiếu của track 3 và lượt so cam05; P3 bổ sung khi có đủ frame/camera, không ghi suy đoán.
 - P2/P4 cùng nhóm kiểm 6 cờ ở mục 3, phối hợp P3 trước mỗi ảnh mới. Không có lượt ảnh P4 phát sinh khi lập bộ hồ sơ này.
-- P2/P5 khóa và đẩy `lock-d27` sau khi nhóm rà xong T3. Dùng ngưỡng tại tag để chạy gói sequence 05 đúng 1 lần.
+- Tag `lock-d27` đã có trên remote. P2 bàn giao `flags_holdout.csv` từ lần chạy duy nhất, P4 đối chiếu kết quả cho cả 3 camera.
 - P5 dùng các phạm vi và điều kiện trong bản này cho báo cáo nhóm và slide; cập nhật từ Hold sang Release/Rework chỉ khi có bằng chứng mới.
 
 Nguồn: [bảng đúng/sai](check_report.md), [cờ sequence 01](flags_01.csv), [cờ sequence 03](flags_03.csv), [cờ sequence 04](flags_04.csv), [ngưỡng](thresholds.yaml), [báo cáo P1](../report/team/2A202603056_NguyenVietQuang.md), [báo cáo P3](../report/team/2A202603073_NguyenTruongGiang.md). Một số câu chờ kết luận trong bản bàn giao cũ của P3 có trước lần P1 cập nhật `correct=yes`; trạng thái cờ hiện hành được đọc từ CSV tại commit nêu ở đầu bản này.

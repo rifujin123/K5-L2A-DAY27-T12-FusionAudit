@@ -37,7 +37,7 @@ Dấu hiệu phân biệt là độ lệch của hai nhóm trên cùng camera v�
 - [ket-qua/qc6.csv](../../ket-qua/qc6.csv): 15 dòng camera × sequence; 1 dòng Rework cho seq01 cam03, 14 dòng Hold, 0 Release. Các camera chưa kiểm đủ dùng `chua_kiem`.
 - [ket-qua/decision.md](../../ket-qua/decision.md): hai phạm vi Rework đã có cờ đúng, gồm cam03 frame 8–19 và track 3 frame 10–19 của seq01; sáu cờ còn lại giữ Hold, có điều kiện kiểm tiếp.
 - [ket-qua/check_report.md](../../ket-qua/check_report.md): tổng hợp phần rà P4, precision theo cờ đã đánh giá và phân biệt calibration/đồng bộ bằng px.
-- [ket-qua/flags_01.csv](../../ket-qua/flags_01.csv): nguồn cho 2 cờ đã được P1 xác nhận. P4 không thay trạng thái 6 cờ chưa kiểm trong sequence 03–04.
+- [ket-qua/flags_01.csv](../../ket-qua/flags_01.csv) cung cấp 2 cờ đã được P1 xác nhận. Sáu cờ sequence 03–04 còn chờ kết luận sau khi đối chiếu nhận xét mới của P2.
 - [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): 2 lượt được P3 ghi cho P1 tại cam03 frame 7 và 8. Không thêm dòng reviewer P4 vì chưa phát sinh lượt ảnh.
 
 Quy ước đếm: tổng cờ đúng trong các dòng camera của QC 6 là 1. Cờ đúng của track 3 có camera trống nên được ghi riêng trong `decision.md`, không nhân lên ba camera. Tổng nhóm vẫn là 2/8 cờ đã đánh giá đúng; precision trên mẫu đã chốt là 2/2, không phải 2/8. Không có cờ được xác nhận sai.
@@ -63,17 +63,23 @@ Trợ lý AI hỗ trợ xử lý số liệu và soạn báo cáo. Để kiểm 
 - Đã chuẩn bị hai gói nhập CVAT cho sequence 03 và 04 tại `../d27-cvat/`, mỗi gói có 20 frame và 3 camera. Nhóm xem 6 cờ trên máy phụ trách từng sequence. P3 ghi frame, camera, track và phát hiện thực tế. P2 cập nhật trạng thái cờ sau khi có nhận xét. [Sổ lệnh nạp task và cuboid](../../ngay-27/lab-27.md)
 - Xác nhận mẫu ảnh sequence 02 theo từng camera trước khi xét Release; 0 cờ chỉ là kết quả bộ kiểm tra.
 - P1/P3 hoàn thiện hai chi tiết lịch sử mở ảnh còn thiếu. Số 2/30 hiện chỉ là số lượt đã xác minh trong log.
-- Zip hold-out đã có. P2/P5 cần đẩy `lock-d27` trước khi P2 chạy sequence 05 đúng 1 lần. Sau đó P4 đối chiếu ba dòng camera với cùng `flags_holdout.csv`.
-- Hồ sơ cuối của nhóm còn cần kết quả hold-out, PDF và báo cáo nhóm/cá nhân còn thiếu. Báo cáo này chưa tuyên bố toàn nhóm đủ điều kiện nộp hoặc đã Release dữ liệu.
+- Tag `lock-d27` đã có trên `origin` tại commit `024e0fb`. Khi P2 bàn giao `flags_holdout.csv` từ lần chạy duy nhất, P4 đối chiếu ba dòng camera với cùng tệp kết quả.
+- Nhóm đã có PDF, báo cáo nhóm và báo cáo cá nhân P2/P5. Phần còn chờ gồm kết quả hold-out, xác nhận nhật ký các lượt P2 báo và kết luận cho sáu cờ sequence 03–04.
 
 ## 6. Kiểm tra hồ sơ sau khi tổng hợp
 
 `python -m labkit --checkpoint flags` đạt kiểm tra cấu trúc. Phiếu QC có đủ 15 cặp sequence/camera. Số dòng bằng chứng đã xác nhận là 1 cờ camera cộng 1 cờ track. Bảng số đo bao phủ 240 cặp camera/frame của gói thực hành.
 
-Tại lần kiểm hồ sơ này, `submit` còn thiếu `flags_holdout.csv`, `present.pdf`, phần nội dung của báo cáo nhóm và báo cáo cá nhân P2/P5. Sáu cờ ở sequence 03–04 đang chờ người xem ảnh ghi kết quả.
+Tại lần tổng hợp `f67b1b0`, `submit` còn thiếu `flags_holdout.csv`, `present.pdf`, phần nội dung của báo cáo nhóm và báo cáo cá nhân P2/P5. Trạng thái ngày 15/12/2026 được cập nhật ở mục 7.
 
 ## 7. Rà soát hỗ trợ bởi agent · trạng thái hiện tại
 
 Agent rà lại các tệp trên máy làm việc ngày 15/12/2026: `present.pdf` và báo cáo cá nhân P2/P5 đã có. Lệnh `python -X utf8 -m labkit --checkpoint submit` hiện chỉ báo thiếu `flags_holdout.csv`; đây là kiểm tra cấu trúc, không xác nhận nội dung các báo cáo hay hoàn thành kiểm ảnh. Dòng ở mục 6 mô tả trạng thái tại thời điểm P4 lập báo cáo, không phải trạng thái cập nhật này.
 
 Đối chiếu `flags_03.csv` và `flags_04.csv` vẫn thấy sáu cờ chưa điền `checked`/`correct`; `audit_log.csv` hiện có hai lượt seq01 được P3 ghi. Lần rà này chỉ đọc artifact, không mở ảnh và không thay thế xác nhận của P4 hoặc người xem CVAT. Sau đó, tag `lock-d27` đã được đẩy lên remote tại commit `024e0fb5c4f481541501e32708ef8000ec02916d`; hold-out trên máy này chưa chạy.
+
+Lần cập nhật P4 dựa trên main `63e6baf` đã đối chiếu báo cáo P2 với dữ liệu số của sequence 03. P2 báo track 1 và 10 tương đối khớp trên cam05 frame 0. Tính lại residual đến detection gần nhất cho hai track lần lượt là 3,858706 px và 58,329054 px. Trung vị nhóm xe chạy ở frame này là 14,975629 px trên 4 quan sát. Nhóm cần làm rõ phép ghép detection và hướng lệch thực tế trước khi chốt cờ `moving_only`. [Đối chiếu nhận xét P2](../../ket-qua/check_report.md#đối-chiếu-nhận-xét-mới-của-p2-ngày-15122026)
+
+Với track 2, P2 đã báo xem cam03 frame 7. Phép chiếu cùng cuboid sau khi cộng yaw 180° cho sai khác biên hộp bao 2D bằng 0 px trên cam01 và cam03. Vì vậy, việc chốt `yaw_flip` cần nhận xét hướng đầu/đuôi xe so với hướng cuboid. Cặp track 4/6 tiếp tục chờ xác nhận nhận dạng xe qua frame 11–12 và nhật ký lượt frame 12 đã báo. Cả 6 cờ sequence 03–04 tiếp tục Hold theo bằng chứng hiện có.
+
+Ba tệp QC đã cập nhật trạng thái tag và điều kiện kiểm tiếp cho các lượt P2 báo. Ngưỡng hiện tại khớp với `lock-d27`. Lần cập nhật này dùng 0 lượt mở ảnh của P4 và chờ `flags_holdout.csv` từ P2 để rà sequence 05.

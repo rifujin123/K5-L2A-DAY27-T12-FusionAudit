@@ -1,15 +1,15 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-Kết quả sơ bộ với ngưỡng đề xuất trong `thresholds.yaml`; cần nhóm rà lại trước khi khóa. Cột Đã xem tính cờ có `checked=yes`. Precision được tính sau khi các cờ đã xem trong dòng được chốt `correct=yes/no`. Cờ đang chờ kết luận được nêu ở ghi chú.
+Ngưỡng trong `thresholds.yaml` đã được khóa tại tag `lock-d27`, commit `024e0fb`. Lần rà P4 ngày 15/12/2026 dùng báo cáo nhóm tại commit `63e6baf`. Cột Đã xem tính cờ có `checked=yes`. Precision được tính sau khi các cờ đã xem trong dòng được chốt `correct=yes/no`. Nhận xét CVAT của P2 đang chờ đối chiếu nhật ký được ghi ở phần dưới.
 
 | Luật / loại cờ | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | P1 đánh giá đúng. Tính lại từ hình chiếu cho cờ 1,10°. Ngoại tham số của cam03 đổi 0,90° so với frame 0 trên đoạn 8–19. Hai ảnh P1 đã xem là frame 7 và 8. P4 ghi Rework cam03, mã SNS. |
-| moving_only | 03 | 1 | 0 | 0 | 0 | Chưa tính | cam05, frame 0–9; chênh trung vị xe chạy trừ xe đỗ 9.7 px. |
+| moving_only | 03 | 1 | 0 | 0 | 0 | Chưa tính | cam05, frame 0–9, chênh trung vị 9,67 px. P2 báo track 1 và 10 tương đối khớp ở frame 0. Chờ đối chiếu hướng lệch, detection và nhật ký. |
 | size_plausible | 04 | 1 | 0 | 0 | 0 | Chưa tính | track 5, chiều dài 9.50 m, vượt khoảng mẫu 3–6 m. |
 | size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | track 3: P1 thấy chiều dài 4.35 ở frame 9, 5.44 ở frame 10 và 19. |
-| yaw_flip | 03 | 1 | 0 | 0 | 0 | Chưa tính | track 2, frame 6–9; cờ do luật `size_drift` phát ra khi góc hướng nhảy. |
-| implied_speed | 03 | 2 | 0 | 0 | 0 | Chưa tính | track 4 và 6, frame 11–12, khoảng 84 m/s. |
+| yaw_flip | 03 | 1 | 0 | 0 | 0 | Chưa tính | track 2, frame 6–9. P2 đã báo xem cam03 frame 7. Cần làm rõ nhận xét về hướng đầu/đuôi trước khi chốt. |
+| implied_speed | 03 | 2 | 0 | 0 | 0 | Chưa tính | track 4 và 6, frame 11–12, khoảng 84 m/s. Báo cáo P2 ghi có mở frame 12. Chờ xác nhận camera, người xem và nhận dạng xe qua hai frame. |
 | no_support | 04 | 1 | 0 | 0 | 0 | Chưa tính | track 90, frame 4–11, dưới 10 điểm LiDAR theo cách đếm của script. |
 
 **Sequence 02 có 0 cờ.** Qua 20 frame, độ lệch trung vị lớn nhất theo camera là 4,13 px, dưới tiêu chí 0,5° (khoảng 8,73 px ở tiêu cự 1000 px). Chênh trung vị xe chạy trừ xe chậm cao nhất là 4,48 px, dưới ngưỡng 6 px. Nếu thử mức 4 px trên cùng số liệu, chỉ frame 1 của cam03 và cam05 vượt mức, mỗi camera một frame riêng lẻ. Cả hai vẫn thiếu chuỗi 3 frame liên tiếp để kích hoạt luật. P1 đề xuất giữ ngưỡng hiện tại. Luật có thể bỏ sót lệch ngắn 1–2 frame hoặc lệch chỉ ảnh hưởng một số ít xe. P4 cần rà các trường hợp đó trước khi nhóm kết luận về chất lượng sequence.
@@ -33,7 +33,7 @@ Các giá trị dưới đây là trung vị khoảng cách giữa **tâm cuboid
 
 Ở seq01 cam03, trung vị nhóm xe chậm tăng từ 1,46 lên 19,09 px, nhóm xe chạy tăng từ 3,49 lên 22,17 px giữa frame 7 và 8. Ở frame 8, chênh hai trung vị là 3,08 px, dưới ngưỡng `moving_px = 6`. P1 chốt đánh giá cờ calib_step đúng, phù hợp calibration trên cam03 trong đoạn 8–19 theo số đo. Đề xuất mã SNS để Phạm Đức Manh rà phần QC. Nhận xét track 7 lệch nhiều hơn track 2 được xét cùng số đo hai nhóm. Kết luận này dựa trên quan sát đã ghi và phép tính từ dữ liệu, còn phạm vi ảnh đã mở được giữ theo nhật ký hiện có.
 
-Phần phân tích của Quang đề xuất giữ bộ ngưỡng hiện tại. Các rủi ro đã ghi gồm lỗi chỉ kéo dài 1–2 frame, lỗi chỉ ảnh hưởng ít xe và detection được ghép với vật thể gần nhau. Phạm Đức Manh cần xác nhận đánh giá này cùng nhận xét sequence 02 trước khi nhóm khóa ngưỡng.
+Phần phân tích của Quang đề xuất giữ bộ ngưỡng hiện tại. Các rủi ro đã ghi gồm lỗi chỉ kéo dài 1–2 frame, lỗi chỉ ảnh hưởng ít xe và detection được ghép với vật thể gần nhau. Tag `lock-d27` đã khóa bộ ngưỡng này với sáu cờ còn chờ xác nhận. Các camera sequence 02 tiếp tục Hold đến khi có bằng chứng kiểm ảnh cho phạm vi bàn giao.
 
 Về nhật ký, hai lượt cam03 ở frame 7–8 do Nguyễn Trường Giang ghi tại commit `c35f55e` đã được tích hợp vào main tại `922fe18` và đã pull về nhánh của Quang. Lượt xem kích thước track 3 và frame của lượt so cam05 vẫn thiếu thông tin camera/frame từ Quang. Chi tiết phản hồi nằm trong mục 5 của báo cáo cá nhân Quang. [Báo cáo Quang](../report/team/2A202603056_NguyenVietQuang.md)
 
@@ -43,7 +43,7 @@ Về nhật ký, hai lượt cam03 ở frame 7–8 do Nguyễn Trường Giang g
 
 Ở seq01 cam03, mức tăng trung vị giữa frame 7 và 8 là 17,63 px cho xe chậm và 18,68 px cho xe chạy. Chênh giữa hai nhóm tại frame 8 tính từ số gốc là **3,07482 px**, dưới `moving_px=6`. Giá trị 3,08 px trong bàn giao của P1 là phép trừ hai trung vị đã làm tròn đến 0,01 px. Ngoại tham số ghi nhận góc xoay 0,90° trong cả 12 frame 8–19, phù hợp với cờ 1,10° quy đổi từ độ lệch hình chiếu và hai ảnh P1 đã xem. Quyết định Rework riêng cam03, mã SNS. [Số liệu camera/frame](p4_camera_metrics.csv)
 
-Đếm lại bốn bảng sức khỏe cho 41 track, gồm 25 track chậm và 16 track chạy theo ngưỡng 1 m/s; 38 track có `size_cv=0`. P4 đồng thuận về số liệu với đề xuất giữ ngưỡng hiện tại, chưa coi là đã khóa hoặc đã trao đổi trực tiếp với P1. Riêng luật `size_drift` dùng mức thay đổi trên `2 × size_cv = 10%` so với ba frame đầu; cờ track 3 tăng 25% phù hợp trường hợp cần xử lý.
+Đếm lại bốn bảng sức khỏe cho 41 track, gồm 25 track chậm và 16 track chạy theo ngưỡng 1 m/s. Có 38 track với `size_cv=0`. Phần rà số liệu của P4 hỗ trợ bộ ngưỡng đã khóa tại `lock-d27`. Riêng luật `size_drift` dùng mức thay đổi trên `2 × size_cv = 10%` so với ba frame đầu, phù hợp cờ track 3 tăng 25%.
 
 Sequence 02 được tính lại và vẫn có 0 cờ, chưa có lượt ảnh trong log. Độ lệch trung vị camera lớn nhất là 4,134314 px, chênh hai nhóm lớn nhất 4,482197 px. Giữ đề xuất 6 px/3 frame, đồng thời giữ Hold cho từng camera đến khi có mẫu ảnh xác nhận. Các rủi ro cần giữ trong báo cáo gồm lỗi 1–2 frame, lỗi chỉ ảnh hưởng ít xe và detection bị ghép nhầm; bảng trung vị không loại trừ các trường hợp này.
 
@@ -62,4 +62,16 @@ Phiếu QC có 15 dòng camera × sequence, gồm 1 Rework, 14 Hold và 0 Releas
 | 04 / track 5, frame 0–19 | Lớp trong nhãn là Car, chiều dài 9,50 m suốt 20 frame; có 357–386 điểm sau lọc. Trung vị độ phủ dọc của điểm trong box là 4,766188 m. | Cần phân biệt box quá dài với sai lớp; độ phủ điểm không phải kích thước chuẩn để tự thay nhãn. |
 | 04 / track 90, frame 4–11 | Đếm lại được 0 điểm sau lọc mặt đường ở cả 8 frame. Trước lọc vẫn có 32–40 điểm trong box. | Cần ảnh để xác nhận box ma hay thiếu điểm do che khuất/cảm biến; không gọi point cloud gốc hoàn toàn trống. |
 
-Hai cột `checked` và `correct` của 6 cờ đang chờ nhận xét từ CVAT. P4 dùng 0 lượt ảnh cho lần tính số này. Zip hold-out đã có, còn tag `lock-d27` chưa xuất hiện trên máy hoặc trên `origin`. Sau khi nhóm đẩy tag, P2 dùng ngưỡng tại tag cho lần chạy duy nhất của sequence 05. [Quy định hold-out](../RULES.md)
+Hai cột `checked` và `correct` của 6 cờ đang chờ kết luận từ nhóm. P4 dùng 0 lượt ảnh cho lần tính số này. Tag `lock-d27` đã có trên `origin`, trỏ tới commit `024e0fb5c4f481541501e32708ef8000ec02916d`. Tại commit `63e6baf`, nhóm chưa bàn giao `flags_holdout.csv`. P2 dùng ngưỡng tại tag cho lần chạy duy nhất của sequence 05. [Quy định hold-out](../RULES.md)
+
+## Đối chiếu nhận xét mới của P2 ngày 15/12/2026
+
+P4 đọc nhận xét bằng chữ trong báo cáo P2 tại commit `63e6baf` và tính lại trên dữ liệu số của sequence 03. Nhật ký hiện có 2 lượt của P1. P3 cần xác nhận thông tin từng lượt P2 đã báo trước khi bổ sung nhật ký. [Báo cáo P2](../report/team/2A202603024_LeTuanKhoi.md)
+
+| Cờ | Nhận xét hoặc thao tác được P2 báo | Đối chiếu của P4 và điều kiện chốt |
+| --- | --- | --- |
+| `moving_only`, cam05, frame 0–9 | Ở frame 0, track 1 và 10 tương đối khớp, ít lệch theo nhận xét P2. | Tại đúng frame/camera này, track 1 có tốc độ 0,535 m/s và residual 3,858706 px, track 10 có tốc độ 12,884 m/s và residual 58,329054 px. Trung vị nhóm xe chạy là 14,975629 px trên 4 quan sát, nhóm chậm là 1,562398 px trên 5 quan sát. Cần đối chiếu detection 2D được ghép với từng xe và ghi hướng lệch thực tế. Giữ Hold trong khi nhận xét ảnh và phép ghép detection cần làm rõ. |
+| `yaw_flip`, track 2, frame 6–9 | P2 báo đã xem cam03 frame 7, nhận xét cần làm rõ về hướng. | Nhãn có hai bước nhảy yaw 180°. Tại frame 7, thay yaw thêm 180° cho cùng cuboid cho sai khác biên hộp bao 2D bằng 0 px trên cả cam01 và cam03 theo `project_box`. Việc xác nhận cần đối chiếu hướng đầu/đuôi xe với hướng cuboid trên CVAT. Giữ Hold. |
+| Hai cờ `implied_speed`, track 4 và 6 | Báo cáo P2 ghi trợ lý đã mở frame 12 với ba camera hiển thị. Người xác nhận và nhận dạng hai xe còn chờ bổ sung. | Các khoảng dịch chéo ID là 0,099048 m và 0,061242 m, so với dịch cùng ID 8,446 m và 8,444 m. Ưu tiên đối chiếu cùng hai xe ở cam03 frame 11 và 12, tận dụng ảnh đã mở sau khi P3 xác nhận. Giữ Hold cho cả hai cờ. |
+
+Residual được tính bằng khoảng cách tâm cuboid chiếu đến tâm detection 2D gần nhất qua `fusion_checks_l2.load_context`. Phép kiểm biên hộp dùng `day27_geometry.project_box`. Nhóm kiểm lại bằng các hàm này với ngưỡng tại `lock-d27`, rồi đối chiếu nhận xét trên máy CVAT phụ trách. Hai cờ sequence 04 tiếp tục theo điều kiện kiểm trong bảng dữ liệu gốc ở trên. [Mã tính residual](../scripts/fusion_checks_l2.py) · [Mã hình học](../scripts/day27_geometry.py)
