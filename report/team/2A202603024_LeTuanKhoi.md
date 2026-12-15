@@ -11,6 +11,7 @@
 
 - Đã chuẩn bị môi trường, giải nén dữ liệu thực hành và kiểm tra CVAT 2.85.0. Đã tạo task `D27-T12-seq01` và `D27-T12-seq03`; mỗi task có 20 frame, ba camera và 10 track.
 - Đã chạy bốn bảng `track_health_01..04.csv`, kiểm tra lại một số phép tính theo frame và chạy bộ kiểm tra trên sequence 01–04. Các bảng cờ được tạo trong `ket-qua/flags_01..04.csv`.
+- Đã gắn và đẩy tag `lock-d27` trỏ đến commit `024e0fb5c4f481541501e32708ef8000ec02916d` sau khi nhóm thống nhất khóa với sáu cờ chưa xác nhận. Chưa có `flags_holdout.csv`; dữ liệu sequence 05 chưa được chạy trên máy này.
 - Quan sát T1 do tôi báo: sequence 01 frame 0, track 1 có cuboid hơi nhỏ so với cụm điểm; track 9 có điểm LiDAR tương ứng, hình chiếu được quan sát là khớp. Chi tiết và giới hạn xem [TEAM.md](../../TEAM.md).
 - Ngưỡng tôi đề xuất và số liệu căn cứ: chưa ghi nhận; cần tôi bổ sung nếu có đề xuất thực tế.
 - Đã xem cờ `moving_only` trên sequence 03, frame 0, cam05: tôi thấy hình chiếu của track 10 (xe chạy) và track 1 (xe chậm) đều khớp tương đối, không thấy lệch nhiều. Quan sát một frame chưa đủ để chốt cờ trong toàn khoảng frame 0–9; trạng thái đúng/sai đang chờ nhóm đối chiếu.

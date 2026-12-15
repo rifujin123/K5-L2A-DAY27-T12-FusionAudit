@@ -71,3 +71,9 @@ Trợ lý AI hỗ trợ xử lý số liệu và soạn báo cáo. Để kiểm 
 `python -m labkit --checkpoint flags` đạt kiểm tra cấu trúc. Phiếu QC có đủ 15 cặp sequence/camera. Số dòng bằng chứng đã xác nhận là 1 cờ camera cộng 1 cờ track. Bảng số đo bao phủ 240 cặp camera/frame của gói thực hành.
 
 Tại lần kiểm hồ sơ này, `submit` còn thiếu `flags_holdout.csv`, `present.pdf`, phần nội dung của báo cáo nhóm và báo cáo cá nhân P2/P5. Sáu cờ ở sequence 03–04 đang chờ người xem ảnh ghi kết quả.
+
+## 7. Rà soát hỗ trợ bởi agent · trạng thái hiện tại
+
+Agent rà lại các tệp trên máy làm việc ngày 15/12/2026: `present.pdf` và báo cáo cá nhân P2/P5 đã có. Lệnh `python -X utf8 -m labkit --checkpoint submit` hiện chỉ báo thiếu `flags_holdout.csv`; đây là kiểm tra cấu trúc, không xác nhận nội dung các báo cáo hay hoàn thành kiểm ảnh. Dòng ở mục 6 mô tả trạng thái tại thời điểm P4 lập báo cáo, không phải trạng thái cập nhật này.
+
+Đối chiếu `flags_03.csv` và `flags_04.csv` vẫn thấy sáu cờ chưa điền `checked`/`correct`; `audit_log.csv` hiện có hai lượt seq01 được P3 ghi. Lần rà này chỉ đọc artifact, không mở ảnh và không thay thế xác nhận của P4 hoặc người xem CVAT. Sau đó, tag `lock-d27` đã được đẩy lên remote tại commit `024e0fb5c4f481541501e32708ef8000ec02916d`; hold-out trên máy này chưa chạy.
